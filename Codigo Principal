@@ -1,0 +1,94 @@
+#include <iostream>
+#include <cmath> // para utilização do Pow, Log e Abs //
+#include <algorithm>
+using std::cout;
+using std::cin;
+using std::endl;
+
+ double funcaoprimitiva(double variavel, double coeficiente, double expoente){ // calculo de integral de exponencial de qualquer grau //
+  if(expoente == -1){ // isso e para quando o exponencial e igual a -1 e não dar 0 no denominador, essa e a unica excessão. //
+  return coeficiente*std::log(std::abs(variavel));
+  }
+  return coeficiente*(std::pow(variavel,expoente+1)/(expoente+1)); // a constante de x vezes a integral de x // pense nas integrais normais
+ }
+
+ bool verificar(double minimo, double maximo, double expoente){ // função feita quando a integral passa por 0 e conta da infinito
+  if(expoente < 0){ // quando expoente e menor que zero e tem risco da conta dar infinito por canta do denominador ter 0
+    double menor = std::min(minimo,maximo); // verifica o menor numero entre os limite superior e inferior
+    double maior = std::max(minimo,maximo); // verifica o maior numero entre os limites superior e inferior
+    if(menor <= 0 && maior >= 0){ // caso o limite inferior ou superior seja igual a zero ou passe para ser igual a zero
+       return true; // caso seja verdade o resultado voltara como verdadeiro
+    }
+  }
+  return false; // caso o expoente da variave não seja negativo ou mesmo que
+ }
+
+ int main(){
+ double inferior_x, superior_x, inferior_y, superior_y, integral = 0; // limitadores superiores e inferiores das variaveis x e y
+ double expoente_x, expoente_y, coeficiente_x, coeficiente_y; // constante que vai multiplicar a função e os expoentes de ambas variaveis x e y e coeficientes de ambos x e y
+ int elementos;
+ //Colocando a função
+
+ cout << "Digite o limite superior da integral em relacao a x: ";
+ cin >> superior_x;
+ cout << "Digite o limite inferior da integral em relacao a x: ";
+ cin >> inferior_x;
+ cout << "Digite o limite superior da integral em relacao a y: ";
+ cin >> superior_y;
+ cout << "Digite o limite infeior da integral em relacao a y: ";
+ cin >> inferior_y;
+
+
+ cout << "Digite a quantas funcaos terao: ";
+ cin >> elementos;
+ while(elementos <= 0){
+ cout << "Nao possivel ter 0 ou menos elementos numa integral digite um numero maior que 0: ";
+ cin >> elementos;
+ }
+
+
+ for(int i = 0; i < elementos; i++){
+  cout << "Digite o coeficiente da variavel x: ";
+  cin >> coeficiente_x;
+  cout << "Digite o expoente da variavel x: ";
+  cin >> expoente_x;
+  cout << "Digite o coeficiente da variavel y: ";
+  cin >> coeficiente_y;
+  cout << "Digite o expoente da variavel y: ";
+  cin >> expoente_y;
+
+  if(verificar(inferior_x, superior_x, expoente_x)){
+       cout << "Erro, limite inferior <= 0 ou limite superior >= 0 e expoente da funcao x < -1, denominador igual a zero";
+       return 1;
+    }
+
+  if(verificar(inferior_y, superior_y, expoente_y)){
+      cout << "Erro, limite inferior <= 0 ou limite superior >= 0 e expoente da funcao x < -1, denominador igual a zero";
+      return 1;
+    }
+
+
+
+    double integral_x = funcaoprimitiva(superior_x, coeficiente_x, expoente_x) - funcaoprimitiva(inferior_x, coeficiente_x, expoente_x); // Fx(xmax) - Fx(xmin)
+    cout << "Integral em relacao a x = " << funcaoprimitiva(superior_x, coeficiente_x, expoente_x) << " - " << funcaoprimitiva(inferior_x, coeficiente_x, expoente_x) << endl;
+    cout << "Resultado em x = " << integral_x << endl;
+    double integral_y = funcaoprimitiva(superior_y, coeficiente_y, expoente_y) - funcaoprimitiva(inferior_y, coeficiente_y, expoente_y); // Fy(ymax) - Fy(ymin)
+    cout << "Integral em relacao a y = " << funcaoprimitiva(superior_y, coeficiente_y, expoente_y) << " - " << funcaoprimitiva(inferior_y, coeficiente_y, expoente_y) << endl;
+    cout << "Resultado em y = " << integral_y << endl;
+    double resultado  = integral_x * integral_y;
+    cout << "Resultado da da multiplicacao das integrais: " << integral_x << " * " << integral_y << " = " << resultado << endl;
+
+      integral += resultado;
+    }
+
+
+
+
+  cout << "Resultado da Integral Dupla: " << integral;
+
+
+
+
+ return 0;
+
+ }
